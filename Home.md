@@ -1,3 +1,8 @@
+# Formátování
+Markdown byl importován z Hackmd, které podporuje trochu jiný subset markdownu, takže některé věci je potřeba opravit.
+Sekce ohraničené `:::` github nepodporuje: smazat a nahradit hierarchií nadpisů.
+Github podrpouje [Mathjax](https://github.blog/2022-05-19-math-support-in-markdown/), ale trochu jinak než hackmd: `$$` bloky musí být na vlastní řádce a před blokem a za blokem musí být prázdný řádek.
+
 # [Otázky VIZI](https://www.fi.muni.cz/studies/fe-mgr/vizi2018.html.cs)
 
 <h3>Společný základ programu</h3>
