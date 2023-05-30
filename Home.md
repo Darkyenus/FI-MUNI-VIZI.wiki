@@ -1,5 +1,5 @@
 
-<h1>Otázky VIZI</h1>
+# [Otázky VIZI](https://www.fi.muni.cz/studies/fe-mgr/vizi2018.html.cs)
 
 <h3>Společný základ programu</h3>
 <ol>
