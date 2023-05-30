@@ -1,25 +1,20 @@
-# 1. Algoritmy a datové struktury (95%)
+# 1. Algoritmy a datové struktury
+> IV003
 
-###### tags: `algo`, `IV003¨
-
-:::warning
-* Pokročilé techniky návrhu algoritmů: 
-    * dynamické programování 
-    * hladové strategie
-    * **backtracking** *{nie je moc dobre spoznamkovaný}*
-* Amortizovaná analýza
-* Vyhledávání řetězců: 
-    * naivní algoritmus pro hledání řetězců
-    * Karp-Rabinův algoritmus
-    * hledání řetězců pomocí konečných automatů.
-* Algoritmus Knuth-Morris-Pratt
-
-:::
+- Pokročilé techniky návrhu algoritmů:
+    - dynamické programování,
+    - hladové strategie,
+    - backtracking.
+- Amortizovaná analýza.
+- Vyhledávání řetězců:
+    - naivní algoritmus pro hledání řetězců,
+    - Karp-Rabinův algoritmus,
+    - hledání řetězců pomocí konečných automatů.
+    - Algoritmus Knuth-Morris-Pratt.
 
 ## Pokročilé techniky návrhu algoritmů
-### Dynamické programování 
+### Dynamické programování
 
-:::success
 1. Charakterizuj strukturu problému
     * Problém lze rozdělit na podproblémy.
     * Vhodné pro optimalizační problémy s překryvem podproblémů.
@@ -30,193 +25,181 @@
 3. Vypočítej hodnotu optimálního řešení **zdola-nahoru**
 4. Z vypočítaných hodnot sestav optimální řešení
 
-:::
+Vhodné pro řešení optimalizačních problémů, u kterých dochází k překrývání podproblému tj. tam kde by se mi mohlo stát, že bych tu samou situaci musel počítat několikrát.
 
-> vhodné pro řešení optimalizačních problémů, u kterých dochází k překrývání podproblému
-> tj. tam kde by se mi mohlo stát, že bych tu samou situaci musel počítat několikrát
-
-:::success
 **Memoizace** = Pamatování si hodnot podproblémů.
-➕ jednoduché na pochopení
-➖ nutné určit pořadí řešení podproblémů ručně
-:::
+- ➕ jednoduché na pochopení
+- ➖ nutné určit pořadí řešení podproblémů ručně
 
-:::success
 **Bottom-up**
-➕ nemá overhead způsobený rekurzí
-➖jednodušší analýza složitosti
-:::
+- ➕ nemá overhead způsobený rekurzí
+- ➖jednodušší analýza složitosti
 
-> [color=#7D2FAA] **Príklad: Rozvrh událostí**
->
->* daných je n událostí označených $1, ... n$
->* každá událost $i$ je specifikovaná svým začátkem $s_i$ a koncem $f_i$ (kde $s_i$ $\leq$ $f_i$) a hodnotou $v_i$
->* dvě události jsou kompatibilní, pokud se nepřekrývají ($i,j$ jsou kompatibilní když $s_i \geq f_j$ nebo $s_j \geq f_i$)
->* úlohou je najít takovou množinu vzájemně kompatibilních úloh $S \subseteq {1,...,n}$ pro kterou hodnota $\sum_{i \in S} v_i$ je maximální možná
->* předpokládáme uspořádání událostí podle koncového času $f_1 \Leftarrow f_2 \Leftarrow ... f_n$ 
->
->> [color=#449750]**Terminologie**
->>* událost $i$ je před událostí $j$ právě když $i < j$
->>* pro událost $j$ definujeme $p(j)$ jako největší index $i < j$ takový, že události $i$ a $j$ jsou disjunktní (kompatibilní)
->>* pokud index požadovaných událostí neexistuje, pak $p(j) = 0$
->
->:::success
->
->**Identifikace problému**
->nech $\mathcal O$ je optimálne riešenie
->udaloosť $n$ buď patrí alebo nepatrí do optimálneho >riešenia $\mathcal O$
->
->* $n$ patrí do $\mathcal O$
->    * žiadna z udalostí $p(n-1) \Rightarrow 1,..., n-1$ nepatrí do $\mathcal O$
->    * $\mathcal O$ musí obsahovať optimálne riešenie problému pre udalosti ${1,...,n-1}$ 
->    * *dôkaz sporom*
->* $n$ nepatrí do $\mathcal O$
->    * $\mathcal O$ je optimálnym rešením pre udalosti ${1,...,n}$   
->   
->:::
->
-> >  nájsť optimálne riešenie pre udalosti ${1,...,n}$ znamená nájsť optimálne rešenie pre menšie problémy tvaru ${1,...,j}$ 
->
->**Cena optimálneho riešenia**
->* označme pre  $1 \leq j \leq n$ symbolom $\mathcal O_j$ optimálne riešenie pre udalosti ${1,...,j}$; nech $OPT(j)$ je hodnota $\mathcal O_j$
->* definujeme $\mathcal O_0 = \emptyset$ a $OPT(0) = 0$
->* hľadané riešenie $\mathcal O$ je práve $\mathcal O_n$
->* platí
- $$OPT(j) =
+#### Príklad: Rozvrh událostí
+
+* daných je n událostí označených $1, ... n$
+* každá událost $i$ je specifikovaná svým začátkem $s_i$ a koncem $f_i$ (kde $s_i$ $\leq$ $f_i$) a hodnotou $v_i$
+* dvě události jsou kompatibilní, pokud se nepřekrývají ($i,j$ jsou kompatibilní když $s_i \geq f_j$ nebo $s_j \geq f_i$)
+* úlohou je najít takovou množinu vzájemně kompatibilních úloh $S \subseteq {1,...,n}$ pro kterou hodnota $\sum_{i \in S} v_i$ je maximální možná
+* předpokládáme uspořádání událostí podle koncového času $f_1 \Leftarrow f_2 \Leftarrow ... f_n$
+
+##### Terminologie
+- událost $i$ je před událostí $j$ právě když $i < j$
+- pro událost $j$ definujeme $p(j)$ jako největší index $i < j$ takový, že události $i$ a $j$ jsou disjunktní (kompatibilní)
+- pokud index požadovaných událostí neexistuje, pak $p(j) = 0$
+
+##### Identifikace problému
+nech $\mathcal O$ je optimálne riešenie
+udaloosť $n$ buď patrí alebo nepatrí do optimálneho >riešenia $\mathcal O$
+
+- $n$ patrí do $\mathcal O$
+  - žiadna z udalostí $p(n-1) \Rightarrow 1,..., n-1$ nepatrí do $\mathcal O$
+    - $\mathcal O$ musí obsahovať optimálne riešenie problému pre udalosti ${1,...,n-1}$
+    - *dôkaz sporom*
+- $n$ nepatrí do $\mathcal O$
+  - $\mathcal O$ je optimálnym rešením pre udalosti ${1,...,n}$
+
+Nájsť optimálne riešenie pre udalosti ${1,...,n}$ znamená nájsť optimálne rešenie pre menšie problémy tvaru ${1,...,j}$
+
+##### Cena optimálneho riešenia
+- označme pre  $1 \leq j \leq n$ symbolom $\mathcal O_j$ optimálne riešenie pre udalosti ${1,...,j}$; nech $OPT(j)$ je hodnota $\mathcal O_j$
+- definujeme $\mathcal O_0 = \emptyset$ a $OPT(0) = 0$
+- hľadané riešenie $\mathcal O$ je práve $\mathcal O_n$
+
+Platí
+
+$$
+OPT(j) =
+  \begin{cases}
+    0,                                   & \text{ak $j=0$} \\
+    \max{(v_j + OPT(p(j)), OPT(j - 1))}, & \text{ak $0 < j \leq n$}
+  \end{cases}
+$$
+
+- udalosť $j$ patrí do $\mathcal O_j$ práve vtedy, ak $v_j + OPT(p(j)) \geq OPT(j-1)$
+
+##### Ako na to dynamickým programovaním?
+- využijeme na to rekurzívny vzťah medzi cenou riešenia problemu ($OPT(j)$)
+- ceny počítame v poradí $OPT(0), OPT(1),...,OPT(n)$ - čiže **zdola-hore**
+- pokiaľ si všetky vyššie uvedené údaje oodvodíte, potom je samotný algoritmus iba prepis rekurzívneho vzťahu do kódu:
+
+```
+ITERATIVE_COMPUTEOPT(j):
+  M[0] = 0
+  for j=0 to n:
+    M[j] = max( v_j + M[p(j)], M[j-1] )
+```
+
+- **Složitost**: $\mathcal O(n)$
+- **Korektnost**: korektnost daní korektností rekurzivního vztahu
+
+#### Príklad 2.: Nejdelší společná podposloupnost (NSP)
+- nechť $X= <x_1, ... x_m>, Y= <y_1, ...y_n>$ a $Z= <z_1, ... z_k>$ jsou posloupnosti symbolů
+- $Z$ je podposloupností $X$ právě když existuje rostoucí posloupnost indexů $1 <= i_1 < ... < i_k \leq m$ taková, že pro všechny $j = 1, ... k$ platí $x_{ij}=z_j$
+- Z je společnou podposloupností právě $X$ a $Y$ právě když je podposloupností $X$ a zároveň $Y$
+  –- problém $NSP$ je pro dané dvě posloupnosti najít jejich nejdelší společnou podposloupnost
+
+##### Určení podproblémů:
+- nech $X = <x_1,...x_m>$ a $Y = <y_1,...y_n>$ sú postupnosti symbolov a nech $Z = <z_1,...z_k>$ je ich najdlhšia spoločná podpostupnosť $(NSP)$
+  - ak $x_m = y_n$ tak
+    - $z_k = x_m = y_n$ a
+    - $Z_{k-1}$ je NSP  postupností $X_{m-1}$ a $Y_{n-1}
+  - ak $x_m \ne y_n$ a $x_m \ne z_k$ tak
+    - $Z$ je NSP postupností $X_{m-1}$ a $Y$
+  - ak $y_n \ne x_m$ a $y_n \ne z_k$ tak
+    -  $Z$ je NSP postupností $X$ a $Y_{n-1}
+
+
+Definujeme funkcoiu $c$ takú, že $c[i,j]$ označuje dlžku spoločnej podpostupnosti $X_i$ a $Y_j$
+
+$$
+c[i,j] =
 \begin{cases}
-0,  & \text{ak $j=0$} \\[2ex]
-\max{(v_j + OPT(p(j)), OPT(j - 1))}, & \text{ak $0 < j \leq n$}
-\end{cases}$$
->    * udalosť $j$ patrí do $\mathcal O_j$ práve vtedy, ak $v_j + OPT(p(j)) \geq OPT(j-1)$
->
->
->**Ako na to dynamickým programovaním?**
->:::info
->* využijeme na to rekurzívny vzťah medzi cenou riešenia problemu ($OPT(j)$)
->* ceny počítame v poradí $OPT(0), OPT(1),...,OPT(n)$ - čiže **zdola-hore**
->:::
->* pokiaľ si všetky vyššie uvedené údaje oodvodíte, potom je samotný algoritmus iba prepis rekurzívneho vzťahu do kódu:
->
->    $\operatorname {ITERATIVE\_COMPUTEOPT}(j)$
-    $M[0] = 0$
-    **for** $j=0$ **to** $n$ **do**
-        $M[j] = \max{(v_j+M[p(j)],M[j-1])}$
-    **od**
->* **Složitost**
->    * $\mathcal O(n)$
->* **Korektnost**
->    * korektnost daní korektností rekurzivního vztahu
+  0,                      & \text{ak $i=0$ alebo $j=0$}\\
+  [i-1,j-1]+1,            & \text{ak $i,j > 0$ a $x_i = y_j$}\\
+  max{c[i,j-1],c[i-1,j]}, & \text{ak $i,j > 0$ a $x_i \ne y_j$}
+\end{cases}
+$$
 
+##### Dynamický algoritmus
+- nepoužijeme rekurzi, namísto toho budeme počítat od hodnot s nejnižším indexem a budeme postupně zvyšovat indexy v obou směrech
+- takto si spočítáme celý prostor a poznačíme si shody v posloupnostech, dojde i k počítání neperspektivních hodnot, nicméně velkému množství výpočtů se vyhneme, protože je nebudeme opakovat
+- v samostatném průchodu pak nalezneme řešení
+- poradie výpočtu
+$$
+\begin{pmatrix}c[1,1], & ... & ,c[1,n]\
+  \\ c[2,1], & ... & ,c[2,n]\
+  \\ ... & ... & ...\\
+  \\ c[m,1], & ... & ,c[m,n]\end{pmatrix}
+$$
 
-> [color=#7D2FAA] **Príklad 2.: Nejdelší společná podposloupnost(NSP)**
->
->- nechť $X= <x_1, ... x_m>, Y= <y_1, ...y_n>$ a $Z= <z_1, ... z_k>$ jsou posloupnosti symbolů
->- $Z$ je podposloupností $X$ právě když existuje rostoucí posloupnost indexů $1 <= i_1 < ... < i_k \leq m$ taková, že pro všechny $j = 1, ... k$ platí $x_{ij}=z_j$
->- Z je společnou podposloupností právě $X$ a $Y$ právě když je podposloupností $X$ a zároveň $Y$
-–- problém $NSP$ je pro dané dvě posloupnosti najít jejich nejdelší společnou podposloupnost
->
-> ::: success
->**Určení podproblémů:**
->- nech $X = <x_1,...x_m>$ a $Y = <y_1,...y_n>$ sú postupnosti symbolov a nech $Z = <z_1,...z_k>$ je ich najdlhšia spoločná podpostupnosť $(NSP)$
->    - ak $x_m = y_n$ tak
->        - $z_k = x_m = y_n$ a
->        - $Z_{k-1}$ je NSP  postupností $X_{m-1}$ a $Y_{n-1}
->    - ak $x_m \ne y_n$ a $x_m \ne z_k$ tak
->        - $Z$ je NSP postupností $X_{m-1}$ a $Y$
->    - ak $y_n \ne x_m$ a $y_n \ne z_k$ tak
->        -  $Z$ je NSP postupností $X$ a $Y_{n-1}
->:::
->- Definujeme funkcoiu $c$ takú, že $c[i,j]$ označuje dlžku spoločnej podpostupnosti $X_i$ a $Y_j$
->
->$$c[i,j] =
-\begin{cases}
-0,  & \text{ak $i=0$ alebo $j=0$} \\[1ex]
-c[i-1,j-1]+1, & \text{ak $i,j > 0$ a $x_i = y_j$}\\[1ex]
-\max{c[i,j-1],c[i-1,j]}, & \text{ak $i,j > 0$ a $x_i \ne y_j$}
-\end{cases}$$
-> 
->**Dynamický algoritmus**
->- nepoužijeme rekurzi, namísto toho budeme počítat od hodnot s nejnižším indexem a budeme postupně zvyšovat indexy v obou směrech
->- takto si spočítáme celý prostor a poznačíme si shody v posloupnostech, dojde i k počítání neperspektivních hodnot, nicméně velkému množství výpočtů se vyhneme, protože je nebudeme opakovat
->- v samostatném průchodu pak nalezneme řešení
->- poradie výpočtu
->$$\begin{pmatrix}c[1,1], & ... & ,c[1,n]\
-\\ c[2,1], & ... & ,c[2,n]\
-\\ ... & ... & ...\\
-\\ c[m,1], & ... & ,c[m,n]\end{pmatrix}$$
-
-:::info
-**Kdy použít dynamické programování:**
+#### Kdy použít dynamické programování:
 - počet různých podproblémů je polynomiální
 - řešení původního problému lze snadno vypočítat z řešení podproblémů
 - existuje přirozené uspořádání podproblémů od nejmenších po největší (abychom mohli postupovat zdola nahoru)
 - existuje jednoduchá rekurze, která umožní řešit podproblémy pomocí menších podproblémů
 
-:::
 ---
 
 ### Hladové strategie
 
-:::success
 * Technika vhodná pro řešení optimalizačních problémů, které mají **optimální substrukturu** (tj. optimální řešení problému v sobě obsahuje optimální řešení podproblémů)
 * Pro získání optimálního řešení stačí znát optimální řešení **jednoho z podproblémů**. Tento podproblém vyberu na základě **kritéria lokální optimality**, tj. bez znalosti jeho řešení
 * Ve výpočtu směřuji **zdola nahoru**
 
-:::
-
-:::info
 * technika NENÍ použitelná pro všechny optimalizační problémy
 * hladové algoritmy se velmi dobře navrhují, ale zatraceně špatně dokazují, pozor na to!
-:::
 
-> [color=#7D2FAA] **Príklad: Mince**
->
->- k dispozici jsou mince hodnoty $h_1, ... ,h_k$
->- počet mincí každé hodnoty je neomezený
->- úlohou je pro dané $N$ zaplatit sumu $N$ za použití co nejméně mincí
->- problém má optimální substrukturu, protože pokud použiju minci k, tak na zaplacení $N - h_i$ musím opět použít optimální počet mincí
->- označme $MIN[i]$ minimální počet mincí, které jsou potřebné pro zaplacení sumy $i$:
->$$MIN[j] =
-\begin{cases}
-0,  & \text{pre $i=0$} \\[2ex]
-1 + \max_{1 \leq j \leq k}({MIN[i-h_j]}), & \text{pre $i > 0$}
-\end{cases}$$
+#### Príklad: Mince
 
-> ::: info
-> Strategie:
->- Dynamický přístup
->    - vypočítáme hodnoty $MIN[1], .... ,MIN[N]$
->    - složitost je $\mathcal Ο(N * k)$, algoritmus vždy najde optimální hodnotu
->- Hladový přístup
->    - použijeme kritérium lokální optimality
->    - když mám zaplatit sumu i, tak vyberu minci $h_x$ maximální hodnoty, tak aby platilo $h_x \leq i$ (vezmu nejvyšší možnou minci)
->:::
-> Hladový algoritmus
-> $Mince(i):$
-> predpokladáme, že $h_1 > h_2 > ... > h_k$
-> $s \gets 0$
-> **for** $m = 1$ **to** $k$ **do**
-    >- **while** $i \geq h_m$ **do** $i \gets i - h_m$
-        $s \gets s + 1$ **od**
-    >- **od**
->   
-> **od**
-> **return** $s$
-> >POZOR: Pro mince hodnoty 6, 4, 1 a sumu 8 algoritmus nenalezne optimální řešení! U mincí záleží na jejich hodnotě, u mnoha kombinací nebudou hladové algoritmy fungovat.
+- k dispozici jsou mince hodnoty $h_1, ... , h_k$
+- počet mincí každé hodnoty je neomezený
+- úlohou je pro dané $N$ zaplatit sumu $N$ za použití co nejméně mincí
+- problém má optimální substrukturu, protože pokud použiju minci k, tak na zaplacení $N - h_i$ musím opět použít optimální počet mincí
+- označme $MIN[i]$ minimální počet mincí, které jsou potřebné pro zaplacení sumy $i$:
 
+$$
+MIN[j] =
+  \begin{cases}
+  0,  & \text{pre $i=0$} \\[2ex]
+  1 + \max_{1 \leq j \leq k}({MIN[i-h_j]}), & \text{pre $i > 0$}
+  \end{cases}
+$$
+
+##### Strategie:
+- Dynamický přístup
+  - vypočítáme hodnoty $MIN[1], .... ,MIN[N]$
+    - složitost je $\mathcal Ο(N * k)$, algoritmus vždy najde optimální hodnotu
+- Hladový přístup
+  - použijeme kritérium lokální optimality
+  - když mám zaplatit sumu i, tak vyberu minci $h_x$ maximální hodnoty, tak aby platilo $h_x \leq i$ (vezmu nejvyšší možnou minci)
+
+##### Hladový algoritmus
+```
+Mince(i):
+    # predpokladáme, že $h_1 > h_2 > ... > h_k$
+    s <- 0
+    for m = 1 to k:
+        while i >= h_m:
+            i <- i - h_m
+            s <- s + 1
+
+    return s
+```
+
+ > POZOR: Pro mince hodnoty 6, 4, 1 a sumu 8 algoritmus nenalezne optimální řešení! U mincí záleží na jejich hodnotě, u mnoha kombinací nebudou hladové algoritmy fungovat.
 
 ---
+
 ### Backtracking
 > úprimne som moc ani nenašla, že by sme sa tým na algo2 príliš zaoberali, čiže len tak v krátkosti
 
 * Rekurzívna algoritmická technika používaná na riešenie problemov tak, že sa postupne pokúšame zostavovať riešenie - kus po kuse - pričom odstraňujeme tie riešenia, ktoré v žiadnom okamihu nespĺňajú obmedzenia problému (časom tu označujeme čas, ktorý uplynul do dosiahnutia akejkoľvek úrovne stromu vyhľadávania)
- 
+
 ---
 ## Amortizovaná analýza
-:::info
-Jedná sa o techniku umožňujúcu presnejšie určenie zložitosti, preto najprv **definujeme** a **rozpíšeme** klasickú analýzu zložitosti
 
-:::
+Jedná sa o techniku umožňujúcu presnejšie určenie zložitosti, preto najprv **definujeme** a **rozpíšeme** klasickú analýzu zložitosti
 
 ### Analýza složitosti
 :::success
@@ -226,7 +209,7 @@ Jedná sa o techniku umožňujúcu presnejšie určenie zložitosti, preto najpr
 Vyjadřuje závislost **času** potřebného pro provedení výpočtu **na rozsahu** (velikosti) vstupních dat.
 
 Rozlišujeme časovou složitost v nejlepším, nejhorším a průměrném případě.
- 
+
 Rozlišujeme složitost **problému** a složitost **konkrétního algoritmu**
 :::
 
@@ -239,7 +222,7 @@ U složitosti problému se bavíme o horním a dolním odhadu, kde horní odhad 
 * **Dolní odhad složitosti problému**: důkazové techniky
 * **Horní odhad složitosti problému**: složitost konkrétního algoritmu pro daný problém
 * **Složitost problému**: určeno dolním a horním odhadem, problém těsných odhadů
-:::
+  :::
 
 #### Asymptotická notace
 :::success
@@ -280,8 +263,8 @@ $\Omega(g(n)) = \lbrace f(n) \mid \exists c, n_0 : \forall n \geq n_0: 0 \leq cg
 **Informační metoda**
 * Řešení obsahuje určité množství informace.
 * V každém kroku jsme schopni určit pouze část této informace.
-* často lze aplikovat rozhodovací stromy, kde vnitřní vrcholy jsou dotazy na vstupní instanci a hrany jsou možnými odpověďmi; 
-    * listy jsou pak výstupy; 
+* často lze aplikovat rozhodovací stromy, kde vnitřní vrcholy jsou dotazy na vstupní instanci a hrany jsou možnými odpověďmi;
+    * listy jsou pak výstupy;
     * časová složitost v rozhodovacím stromě odpovídá nejdelší cestě od kořene k listu
 
 :::
@@ -303,10 +286,10 @@ Spracování všech koeficientů $\Omega(n)$
 ⇒ složitost problému: $\Theta(n)$
 :::
 
-> [color=#7D2FAA] **Příklad:** 
+> [color=#7D2FAA] **Příklad:**
 vygenerování všech permutací n-prvkové posloupnosti; jejich počet je n! a proto i dolní odhad je Ω(n!)
 
-> [color=#7D2FAA] **Příklad rozhodovacího stromu:** 
+> [color=#7D2FAA] **Příklad rozhodovacího stromu:**
 vstup je setřízené pole $A[1 ... n]$, a mám rozhodnout, zda $X$ se vyskytuje v $A$, pokud ano mám také určit jeho polohu (tzv. problém slovníku)
 
 :::info
@@ -318,9 +301,9 @@ vstup je setřízené pole $A[1 ... n]$, a mám rozhodnout, zda $X$ se vyskytuje
 
 :::
 > [color=#7D2FAA] **Příklad: (Q) opakuje se některé číslo v posloupnosti čísel x_1, ... x_n?**
-	$(P)$ minimální kostra v Euklidovském grafu - zde znám dolní odhad.
-	Redukce: převedení posti na body $(x_1; 0), ... (x_n; 0)$ nyní mohu tento problém řesit jako problém minimální kostry v Eukl. grafu. V posloupnosti se opakuje číslo právě tehdy, když minimální kostra obsahuje hranu délky $0$.
-	Závěr: Dolní odhad pro problém $P$ je $Ω(n \log n)$
+$(P)$ minimální kostra v Euklidovském grafu - zde znám dolní odhad.
+Redukce: převedení posti na body $(x_1; 0), ... (x_n; 0)$ nyní mohu tento problém řesit jako problém minimální kostry v Eukl. grafu. V posloupnosti se opakuje číslo právě tehdy, když minimální kostra obsahuje hranu délky $0$.
+Závěr: Dolní odhad pro problém $P$ je $Ω(n \log n)$
 
 :::info
 #### Metoda sporu
@@ -329,14 +312,14 @@ vstup je setřízené pole $A[1 ... n]$, a mám rozhodnout, zda $X$ se vyskytuje
 * Dvě varianty:
     * Předpokládáme, že má algoritmus asymptoticky menší složitost a konstruujeme vstup, pro který nevypočte korektní řešení.
     * Předpokládáme, že algoritmus najde vždy korektní řešení a konstruujeme vstup, pro který složitost přesáhne uvažovanou mez.
-* pod metodu sporu dále patří i **metoda protivníka**, jedná se o formu hry mezi protivníkem a algoritmem 
+* pod metodu sporu dále patří i **metoda protivníka**, jedná se o formu hry mezi protivníkem a algoritmem
     * protivník volí vstupní instanci a algoritmus mu na ni klade otázky protivník odpovídá tak, aby algoritmus udělal co nejvíce práce
-:::
+      :::
 
 > [color=#7D2FAA] **Příklad:** Lema - Nechť algoritmus $Q$ je založený na porovnávání prvků a nechť $Q$ řeší problém maximálního prvku. Potom $Q$ musí na každém vstupu vykonat alespoň $n-1$ porovnání.
-> 
+>
 >  Důkaz (Princip 1):
->* Nechť $x = (x_1, ... x_n)$ je vstup délky $n$, na kterém $Q$ vykoná méně než $n-1$ porovnání a nechť $x_r$ je maximální prvek v $x$. 
+>* Nechť $x = (x_1, ... x_n)$ je vstup délky $n$, na kterém $Q$ vykoná méně než $n-1$ porovnání a nechť $x_r$ je maximální prvek v $x$.
 >* Potom musí existovat prvek $x_p$ takový, že $p \ne r$ a v průběhu výpočtu $x_p$ nebyl porovnávaný se žádným prvkem větším než on sám. Existence takového prvku plyne z počtu vykonaných porovnání.
 >* Když  v $x$ změníme hodnotu $x_p$ na $x_r + 1$, tak $Q$ určí jako maximální prvek $x_r$ - ==**spor**==
 
@@ -352,18 +335,18 @@ Analyzujeme posloupnost operací jako celek, ne složitost každé operace.
 
 #### Používané metody:
 
-### **Seskupení** 
+### **Seskupení**
 
 :::success
 Operace seskupíme do skupin a analyzujeme složitost celé skupiny operací současně.
 :::
->- jednu skupinu typicky tvoří operace, které vytváří/přidávají obsah (push), druhou pak operace, které ho odebírají (pop, multipop) 
+>- jednu skupinu typicky tvoří operace, které vytváří/přidávají obsah (push), druhou pak operace, které ho odebírají (pop, multipop)
 
 > [color=#7D2FAA] **Príklad:** **Zásobník**
 >* Skupina 1: operace PUSH: součet složitostí nepřesáhne n
 >* Skupina 2: operace POP a MULTIPOP
-. Součet složitostí (= počet prvků vybraných ze zásobníku) nepřesáhne počet operací PUSH (= počet vložených prvků)
- . Složitost celé skupiny je $n$
+   . Součet složitostí (= počet prvků vybraných ze zásobníku) nepřesáhne počet operací PUSH (= počet vložených prvků)
+   . Složitost celé skupiny je $n$
 >* Celá posloupnost n operací má v nejhorším případě složitost $2n$.
 
 ### **Metoda účtů**
@@ -387,11 +370,11 @@ Pro přehlednost lze kredity lze přiřazovat/odebírat objektům, na kterých s
 | POP | 1    | 0   |
 | MULTIPOP | $min(k,\vert S \vert )$    | 0   |
 
-> [color=#7D2FAA] 
+> [color=#7D2FAA]
 >* Nezápornost kreditů dokážeme pomocí invariantu: „Počet kreditů na účtu je rovný počtu prvků na zásobníku.“
 >* Invariant platí na začátku.
->* S každou operací PUSH si uložím kredit navíc na účet, čímž si předplatím POP/MULTIPOP; 
->     * 1 kredit dáme na účet
+>* S každou operací PUSH si uložím kredit navíc na účet, čímž si předplatím POP/MULTIPOP;
+   >     * 1 kredit dáme na účet
 >* POP a MULTIPOP zaplatí kredity z účtu
 > > Lze lehko ověřit, že stav účtu nikdy neklesne pod nulu. Vyplývá to z invariantu, který říká, že počet kreditů na účtu je roven počtu prvků na zásobníku.
 >* Celá posloupnost $n$ operací je $\leq$ součet kreditů vykonaných operací.
@@ -401,7 +384,7 @@ Pro přehlednost lze kredity lze přiřazovat/odebírat objektům, na kterých s
 
 ### **Potenciálová funkce**
 :::success
-Operace se realizují nad datovou strukturou. 
+Operace se realizují nad datovou strukturou.
 
 * Zvolíme potenciálovou funkci $ϕ$, která přiřadí každé hodnotě datové struktury číslo.
 * Po celou dobu výpočtu nesmí hodnota klesnout pod počáteční mez.
@@ -409,14 +392,14 @@ Operace se realizují nad datovou strukturou.
 * Označme $D_0$ iniciální hodnotu datové struktury a $D_i$ její hodnotu po vykonání $i$-té operace.
 * Definujeme amortizované ceny operací pomocí skutečné ceny a změně potenciálu.
     * cena $i$-té operace $\hat c_i$ předpřisem:
-    $\hat c_i = c_i + ϕ(D_i) - ϕ(D_{i-1})$
+      $\hat c_i = c_i + ϕ(D_i) - ϕ(D_{i-1})$
 * Součet amortizovaných cen je $\geq$ součtu skutečných cen. (Tedy je i horním odhadem složitosti posloupnosti operací.)
     * $\sum_{i=1}^n \hat c_i = \sum_{i=1}^n (c_i + ϕ(D_i) - ϕ(D_{i-1})) \\ = \sum_{i=1}^n c_i + ϕ(D_n) - ϕ(D_{0})$
-    
+
 Za predpokladu ze $ϕ(D_n) \geq ϕ(D_0)$ platí:
 * $\sum_{i=1}^n \hat c_i \geq \sum_{i=1}^n c_i$
-Tj. součet amortizovaných cen operací je horním odhadem pro složitost celé posloupnosti operací.
-:::
+  Tj. součet amortizovaných cen operací je horním odhadem pro složitost celé posloupnosti operací.
+  :::
 
 > [color=#7D2FAA] **Príklad:** **Zásobník**
 
@@ -430,7 +413,7 @@ Tj. součet amortizovaných cen operací je horním odhadem pro složitost celé
 >* Pre všetky $1 \leq i \leq n$ platí $ϕ(D_n) \geq ϕ(D_0)$
 >* Zložitosť postupnosti $n$ operácií je $\sum_{i=1}^n c_i \leq \sum_{i=1}^n \hat c_i \leq 2n$
 > > * Celá posloupnost n operací je $\leq$ součet amortizovaných cen.
-> >* Součet amortizovaných cen je $\leq 2n$ 
+> >* Součet amortizovaných cen je $\leq 2n$
 ---
 ## Vyhledávání řetězců
 :::info
@@ -441,7 +424,7 @@ Tj. součet amortizovaných cen operací je horním odhadem pro složitost celé
 * Společná podposloupnost
 * Aproximace řetězců
 * Opakující se podřetězce
-:::
+  :::
 
 :::success
 Je daný text $T$ a vzorka (alebo pattern) $P$ - reťazce nad abecedou $\sum$. Úlohou je vyhľadať všetky výskyty vzorky v texte. Text je daný ako pole $T[1..n]$, vzorka ako $P[1..m]$.
@@ -495,8 +478,8 @@ Karp-Rabinov algoritmus využíva naivné vyhľadávanie, ale zameriava sa na zr
 3. Porovnáváme a posouváme se dokud jsme nedosáhli (m-1)-té pozice od konce. Poté vrátíme všechny nalezené pozice.
 
 * Očekávaná složitost pro c nálezů: $\mathcal{O}((n-m+1) + cm)$
-➕ vhodné pro delší vzorky s malým počtem očekávaných nálezů
-:::
+  ➕ vhodné pro delší vzorky s malým počtem očekávaných nálezů
+  :::
 
 Predpokladajme, že $\Sigma = \{0,1,...,9\}$. Každý reťazec nad abecedou $\Sigma$ môžeme chápať ako číslo zapísané v desiatkovej sústave. Označme $p$ číslo zodpovedajúce reťazcu $P[1..n]$ a $ts$ čísla zodpovedajúce reťazcom $T[s+1..s+m]$. Problém overiť, či s je platným posunom sa redukuje na problém overiť, či $ts = p$.
 
@@ -510,7 +493,7 @@ Algoritmus Karp-Rabin je vhodné použiť, ak v texte hľadáme celé vety (neo�
 
 
 ### Algoritmus založený na konečných automatoch
-Pre danú vzorku $P[1..m]$ skonštruujeme konečný automat $A=(\{0,...,m\},\Sigma,\delta,\{0\},\{m\})$. Následne text $T[1..n]$ spracujeme automatom $A$. 
+Pre danú vzorku $P[1..m]$ skonštruujeme konečný automat $A=(\{0,...,m\},\Sigma,\delta,\{0\},\{m\})$. Následne text $T[1..n]$ spracujeme automatom $A$.
 
 ![](https://i.imgur.com/vFHjKjt.png)
 
@@ -520,16 +503,16 @@ Nech $P_q = P[1]..P[q]$ a $T_q = T[1]..T[q]$. Definujeme sufixovú funkciu $\sig
 
 Napr. pre $P = popapopa$ je $\sigma (\epsilon) = 0$, $\sigma (papap) = 1$, $\sigma (papop) = 3$, $\sigma (popapo) = 6$.
 
-Konečný automat pre $P$ je $A=(\{0,...,m\},\Sigma,\delta,\{0\},\{m\})$, kde prechodová funkcia $\delta$ je definovaná predpisom: 
+Konečný automat pre $P$ je $A=(\{0,...,m\},\Sigma,\delta,\{0\},\{m\})$, kde prechodová funkcia $\delta$ je definovaná predpisom:
 $\delta(q,a) = \sigma(P_{q}a)$ Prechodovú funkciu $\delta$ konštruujeme podľa nasledovného algoritmu:
 
 ![](https://i.imgur.com/W5jTtcT.png)
 
-Zložitosť konštrukcie automatu je $\mathcal {O}(m^3 |\Sigma |)$ (riadok 2 $m$-krát, riadok 3 $|Σ|$-krát a riadok 5 v najhoršom prípade $m2$-krát). Existuje efektívnejšia procedúra zložitosti $\mathcal {O}(m|\Sigma |)$. 
+Zložitosť konštrukcie automatu je $\mathcal {O}(m^3 |\Sigma |)$ (riadok 2 $m$-krát, riadok 3 $|Σ|$-krát a riadok 5 v najhoršom prípade $m2$-krát). Existuje efektívnejšia procedúra zložitosti $\mathcal {O}(m|\Sigma |)$.
 Zložitosť predspracovania je teda v $\mathcal {O}(m|\Sigma |)$ a zložitosť vyhľadávania pomocou konečných automatov v $\Theta (n)$.
 
-Príkladom automatu, ktorý v texte rozoznáva reťazce abaa je konečný automat v otázke Konečné automaty, ktorý si jemne upravíme: 
-$\delta(q_{abaa},a) = q_{a}$ 
+Príkladom automatu, ktorý v texte rozoznáva reťazce abaa je konečný automat v otázke Konečné automaty, ktorý si jemne upravíme:
+$\delta(q_{abaa},a) = q_{a}$
 $\delta(q_{abaa},b) = q_{ab}$
 
 :::success
@@ -539,7 +522,7 @@ $\delta(q_{abaa},b) = q_{ab}$
     * Tato metoda v $\mathcal{O}(m^3 \times \mid\Sigma\mid)$.
     * Existuje procedura s $\mathcal{O}(m \times \mid\Sigma\mid)$.
 * Text zpracujeme konečným automatem. $\Theta(n)$
-:::
+  :::
 
 ---
 
@@ -552,4 +535,4 @@ $\delta(q_{abaa},b) = q_{ab}$
     * na textu nevracíme
     * na vzorce posuneme na pole dle prefixové funkce
 * $\mathcal{O}(n)$
-:::
+  :::
