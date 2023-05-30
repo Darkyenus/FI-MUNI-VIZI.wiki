@@ -1,6 +1,6 @@
 <h3>Společný základ</h3>
 <ol>
-<li>Algoritmy a datové struktury</li>
+<li><a href="vizi_01">Algoritmy a datové struktury</a></li>
 <li>Numerické metody</li>
 <li>Statistika</li>
 <li>3D modelování a datové struktury</li>
